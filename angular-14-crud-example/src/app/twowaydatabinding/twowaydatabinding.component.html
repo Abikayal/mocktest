@@ -1,0 +1,171 @@
+<!-- QUESTION1 -->
+<div class="container">
+  <input type="text" [(ngModel)]="inputvalue" placeholder="enter the para">
+  <p>{{inputvalue}}</p>
+</div>
+<!-- Q2 -->
+<button (click)="increment()">click me 💓</button>
+<p>{{num}} </p>
+
+<!-- Q3 -->
+<button (click)="show()">show text</button>
+<div *ngIf="isvisible">
+<p>helloworld</p>
+</div>
+<br>
+<!-- Q4 -->
+ <img [src]="srcad" alt="">
+ 
+ <!-- Q5 -->
+<img [src]="image" alt="">
+
+<!-- Q6 -->
+ <p>{{user.name}}{{user.id}}</p>
+
+ <!-- Q9 -->
+<input type="text" [(ngModel)]="inputdata" placeholder="enter the input">
+<button [disabled]="inputdata ===''">submit</button>
+
+<!-- Q10 -->
+
+<input type="text" [(ngModel)]="price" (input)="update()" placeholder="enter price" >
+<input type="text" [(ngModel)]="quantity"(input)="update()"  placeholder="enter quantity">
+{{total}}
+
+<!-- Q11-->
+<p [ngClass]="num > 5 ? 'high' : 'low'">Value</p>
+
+<!-- Q12 -->
+ <button (click)="add()" >add</button>
+ <button (click)="decrement()">decrement</button>
+ <button (click)="reset()">reset</button>
+ <p>{{value}}</p>
+
+ <!-- Q13 -->
+
+ <div *ngFor="let user of users">
+  {{user}}
+ </div>
+
+ <!-- Q14 -->
+
+ <div *ngFor="let user of users"; trackBy=trackbymethod>
+   {{user}}
+ </div>
+
+ <!-- Q15 -->
+  <button (click)="Login()" >login</button>
+  <div *ngIf="islogin; else logout">
+   <p> welcome</p>
+  </div>
+  <ng-template #logout>
+<p>please!comeback</p>
+  </ng-template>
+
+  <!-- Q16 -->
+   <div *ngIf="data; else loading">
+   {{data}}
+  </div>
+  <ng-template #loading>
+<p>loading</p>
+  </ng-template>
+
+  <!-- Q17 -->
+   <table *ngIf="username.length>0 ;else nodata">
+     <th>username</th>
+    <tr *ngFor="let user of username">
+     
+      <td>{{user}}</td>
+    </tr>
+   </table>
+   <ng-template #nodata>
+<p>no data found!</p>
+   </ng-template>
+
+  <!-- Q18 -->
+   <select [(ngModel)]="selectedoption">
+    <option value="student">Student</option>
+    <option value="employee">Employee</option>
+   </select>
+   <div *ngIf="selectedoption==='student'">
+    <input type="text" placeholder="enter the student name">
+   </div>
+    <div *ngIf="selectedoption==='employee'">
+    <input type="text" placeholder="enter the employee name">
+   </div>
+
+   <!-- Q19 -->
+    <div *ngFor="let category of categories">
+  <h3>{{ category.name }}</h3>
+
+  <ul>
+    <li *ngFor="let item of category.items">
+      {{ item }}
+    </li>
+  </ul>
+</div>
+
+<!-- Q20 -->
+ <ng-container *ngIf="islogin">
+  <div *ngFor="let user of users">
+    {{user}}
+  </div>
+ </ng-container>
+
+ <!-- Q21 -->
+
+<ng-container *ngFor="let item of items; let i = index">
+  <div *ngIf="i<5" >
+  {{item}}
+  </div>
+
+</ng-container>
+
+<!-- Q22 -->
+
+<div *ngFor="let arr of arrayitems" (click)="selecteditem(arr)"[ngClass]="{'selected':arr.selected}">
+  {{arr.item}}
+</div>
+
+<!-- Q23 -->
+ <h2>userform</h2>
+ <form #userForm="ngForm" (ngSubmit)="onsubmit(userForm)">
+
+  <input type="text" placeholder="enter the name" [(ngModel)]="userF.name" name="name" >
+  <input type="text" placeholder="enter the email" [(ngModel)]="userF.email" name="email" >
+  <button>submit</button>
+ </form>
+
+ <!-- Q24 & Q25 &26 -->
+  <h2>login!</h2>
+  <form #loginform="ngForm" (ngSubmit)="onclick(loginform)">
+    <input type="text" placeholder="enter the username" [(ngModel)]="logindata.name" required #name="ngModel"     name="name" >
+    <div *ngIf="name.invalid && name.touched" style="color: red;">*name required</div>
+    <input type="text" placeholder="enter the userEmail" [(ngModel)]="logindata.email" required email #email="ngModel" name="email" >
+    <div *ngIf="email.invalid && email.touched" style="color: red;">*email required</div>
+    <input type="text" placeholder="enter the id" [(ngModel)]="logindata.id" required  #id="ngModel" name="id">
+    <div *ngIf="id.invalid && id.touched" style="color: red;">*id required</div>
+    <button type="submit" [disabled]="loginform.invalid">submit</button>
+  </form>
+
+  <!-- Q27 -->
+   <form [formGroup]="reform" (ngSubmit)="click()">
+    <input type="text" placeholder="Enter the name" formControlName="name">
+    <input type="text" placeholder="Enter the email"formControlName="email">
+    <input type="text" placeholder="Enter the email" formControlName="id">
+    <input type="text" placeholder="enter the password" formControlName="password">
+    <div *ngIf="reform.get('password')?.invalid && (reform.get('password')?.touched || reform.get('password')?.dirty)">
+
+  <p *ngIf="reform.get('password')?.errors?.['required']" style="color:red">
+    Password is required
+  </p>
+
+  <p *ngIf="reform.get('password')?.errors?.['minlength']" style="color:red">
+    Minimum 6 characters required
+  </p>
+
+</div>
+    <button>submit</button> 
+  </form>
+
+

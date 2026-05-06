@@ -1,0 +1,44 @@
+
+/* Container */
+.container {
+  background: white;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  text-align: center;
+}
+
+/* Input field */
+input {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 16px;
+
+}
+
+
+/* Output text */
+p {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #333;
+  font-weight: 500;
+  word-wrap: break-word;
+}
+img{
+width: 50px;
+height:50px;
+}
+.high{
+  color: green;
+}
+.low{
+  color:red;
+}
+.selected{
+  background-color: green;
+}

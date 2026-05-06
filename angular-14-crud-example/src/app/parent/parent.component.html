@@ -1,0 +1,6 @@
+<app-child 
+  [message]="parentmessage"
+  (senddata)="getmessage($event)">
+</app-child>
+
+<p>{{ childmsg }}</p>
